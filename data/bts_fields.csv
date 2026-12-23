@@ -1,0 +1,120 @@
+﻿position,raw_field,field,BTS_description
+1,Year,Year,Year
+2,Quarter,Quarter,Quarter (1-4)
+3,Month,Month,Month
+4,DayofMonth,DayofMonth,Day of Month
+5,DayOfWeek,DayOfWeek,Day of Week
+6,FlightDate,FlightDate,Flight Date (yyyymmdd)
+7,Marketing_Airline_Network,Marketing_Airline_Network,"Unique Marketing Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+8,Operated_or_Branded_Code_Share_Partners,Operated_or_Branded_Code_Share_Partners,Reporting Carrier Operated or Branded Code Share Partners
+9,DOT_ID_Marketing_Airline,DOT_ID_Marketing_Airline,"An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+10,IATA_Code_Marketing_Airline,IATA_Code_Marketing_Airline,"Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier Code."
+11,Flight_Number_Marketing_Airline,Flight_Number_Marketing_Airline,Flight Number
+12,Originally_Scheduled_Code_Share_Airline,Originally_Scheduled_Code_Share_Airline,"Unique Scheduled Operating Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users,for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+13,DOT_ID_Originally_Scheduled_Code_Share_Airline,DOT_ID_Originally_Scheduled_Code_Share_Airline,"An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+14,IATA_Code_Originally_Scheduled_Code_Share_Airline,IATA_Code_Originally_Scheduled_Code_Share_Airline,"Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier    Code."
+15,Flight_Num_Originally_Scheduled_Code_Share_Airline,Flight_Num_Originally_Scheduled_Code_Share_Airline,Flight Number
+16,Operating_Airline ,Operating_Airline,"Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+17,DOT_ID_Operating_Airline,DOT_ID_Operating_Airline,"An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+18,IATA_Code_Operating_Airline,IATA_Code_Operating_Airline,"Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier Code."
+19,Tail_Number,Tail_Number,Tail Number
+20,Flight_Number_Operating_Airline,Flight_Number_Operating_Airline,Flight Number
+21,OriginAirportID,OriginAirportID,"Origin Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+22,OriginAirportSeqID,OriginAirportSeqID,"Origin Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+23,OriginCityMarketID,OriginCityMarketID,"Origin Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+24,Origin,Origin,Origin Airport
+25,OriginCityName,OriginCityName,"Origin Airport, City Name"
+26,OriginState,OriginState,"Origin Airport, State Code"
+27,OriginStateFips,OriginStateFips,"Origin Airport, State Fips"
+28,OriginStateName,OriginStateName,"Origin Airport, State Name"
+29,OriginWac,OriginWac,"Origin Airport, World Area Code"
+30,DestAirportID,DestAirportID,"Destination Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+31,DestAirportSeqID,DestAirportSeqID,"Destination Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+32,DestCityMarketID,DestCityMarketID,"Destination Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+33,Dest,Dest,Destination Airport
+34,DestCityName,DestCityName,"Destination Airport, City Name"
+35,DestState,DestState,"Destination Airport, State Code"
+36,DestStateFips,DestStateFips,"Destination Airport, State Fips"
+37,DestStateName,DestStateName,"Destination Airport, State Name"
+38,DestWac,DestWac,"Destination Airport, World Area Code"
+39,CRSDepTime,CRSDepTime,CRS Departure Time (local time: hhmm)
+40,DepTime,DepTime,Actual Departure Time (local time: hhmm)
+41,DepDelay,DepDelay,Difference in minutes between scheduled and actual departure time. Early departures show negative numbers.
+42,DepDelayMinutes,DepDelayMinutes,Difference in minutes between scheduled and actual departure time. Early departures set to 0.
+43,DepDel15,DepDel15,"Departure Delay Indicator, 15 Minutes or More (1=Yes)"
+44,DepartureDelayGroups,DepartureDelayGroups,"Departure Delay intervals, every (15 minutes from <-15 to >180)"
+45,DepTimeBlk,DepTimeBlk,"CRS Departure Time Block, Hourly Intervals"
+46,TaxiOut,TaxiOut,"Taxi Out Time, in Minutes"
+47,WheelsOff,WheelsOff,Wheels Off Time (local time: hhmm)
+48,WheelsOn,WheelsOn,Wheels On Time (local time: hhmm)
+49,TaxiIn,TaxiIn,"Taxi In Time, in Minutes"
+50,CRSArrTime,CRSArrTime,CRS Arrival Time (local time: hhmm)
+51,ArrTime,ArrTime,Actual Arrival Time (local time: hhmm)
+52,ArrDelay,ArrDelay,Difference in minutes between scheduled and actual arrival time. Early arrivals show negative numbers.
+53,ArrDelayMinutes,ArrDelayMinutes,Difference in minutes between scheduled and actual arrival time. Early arrivals set to 0.
+54,ArrDel15,ArrDel15,"Arrival Delay Indicator, 15 Minutes or More (1=Yes)"
+55,ArrivalDelayGroups,ArrivalDelayGroups,"Arrival Delay intervals, every (15-minutes from <-15 to >180)"
+56,ArrTimeBlk,ArrTimeBlk,"CRS Arrival Time Block, Hourly Intervals"
+57,Cancelled,Cancelled,Cancelled Flight Indicator (1=Yes)
+58,CancellationCode,CancellationCode,Specifies The Reason For Cancellation
+59,Diverted,Diverted,Diverted Flight Indicator (1=Yes)
+60,CRSElapsedTime,CRSElapsedTime,"CRS Elapsed Time of Flight, in Minutes"
+61,ActualElapsedTime,ActualElapsedTime,"Elapsed Time of Flight, in Minutes"
+62,AirTime,AirTime,"Flight Time, in Minutes"
+63,Flights,Flights,Number of Flights
+64,Distance,Distance,Distance between airports (miles)
+65,DistanceGroup,DistanceGroup,"Distance Intervals, every 250 Miles, for Flight Segment"
+66,CarrierDelay,CarrierDelay,"Carrier Delay, in Minutes"
+67,WeatherDelay,WeatherDelay,"Weather Delay, in Minutes"
+68,NASDelay,NASDelay,"National Air System Delay, in Minutes"
+69,SecurityDelay,SecurityDelay,"Security Delay, in Minutes"
+70,LateAircraftDelay,LateAircraftDelay,"Late Aircraft Delay, in Minutes"
+71,FirstDepTime,FirstDepTime,First Gate Departure Time at Origin Airport
+72,TotalAddGTime,TotalAddGTime,Total Ground Time Away from Gate for Gate Return or Cancelled Flight
+73,LongestAddGTime,LongestAddGTime,Longest Time Away from Gate for Gate Return or Cancelled Flight
+74,DivAirportLandings,DivAirportLandings,Number of Diverted Airport Landings
+75,DivReachedDest,DivReachedDest,Diverted Flight Reaching Scheduled Destination Indicator (1=Yes)
+76,DivActualElapsedTime,DivActualElapsedTime,"Elapsed Time of Diverted Flight Reaching Scheduled Destination, in Minutes.  The ActualElapsedTime column remains NULL for all diverted flights."
+77,DivArrDelay,DivArrDelay,Difference in minutes between scheduled and actual arrival time for a diverted flight reaching scheduled destination.  The ArrDelay column remains NULL for all diverted flights.
+78,DivDistance,DivDistance,Distance between scheduled destination and final diverted airport (miles).  Value will be 0 for diverted flight reaching scheduled destination.
+79,Div1Airport,Div1Airport,Diverted Airport Code1
+80,Div1AirportID,Div1AirportID,Airport ID of Diverted Airport 1. Airport ID is a Unique Key for an Airport
+81,Div1AirportSeqID,Div1AirportSeqID,Airport Sequence ID of Diverted Airport 1. Unique Key for Time Specific Information for an Airport
+82,Div1WheelsOn,Div1WheelsOn,Wheels On Time (local time: hhmm) at Diverted Airport Code1
+83,Div1TotalGTime,Div1TotalGTime,Total Ground Time Away from Gate at Diverted Airport Code1
+84,Div1LongestGTime,Div1LongestGTime,Longest Ground Time Away from Gate at Diverted Airport Code1
+85,Div1WheelsOff,Div1WheelsOff,Wheels Off Time (local time: hhmm) at Diverted Airport Code1
+86,Div1TailNum,Div1TailNum,Aircraft Tail Number for Diverted Airport Code1
+87,Div2Airport,Div2Airport,Diverted Airport Code2
+88,Div2AirportID,Div2AirportID,Airport ID of Diverted Airport 2. Airport ID is a Unique Key for an Airport
+89,Div2AirportSeqID,Div2AirportSeqID,Airport Sequence ID of Diverted Airport 2. Unique Key for Time Specific Information for an Airport
+90,Div2WheelsOn,Div2WheelsOn,Wheels On Time (local time: hhmm) at Diverted Airport Code2
+91,Div2TotalGTime,Div2TotalGTime,Total Ground Time Away from Gate at Diverted Airport Code2
+92,Div2LongestGTime,Div2LongestGTime,Longest Ground Time Away from Gate at Diverted Airport Code2
+93,Div2WheelsOff,Div2WheelsOff,Wheels Off Time (local time: hhmm) at Diverted Airport Code2
+94,Div2TailNum,Div2TailNum,Aircraft Tail Number for Diverted Airport Code2
+95,Div3Airport,Div3Airport,Diverted Airport Code3
+96,Div3AirportID,Div3AirportID,Airport ID of Diverted Airport 3. Airport ID is a Unique Key for an Airport
+97,Div3AirportSeqID,Div3AirportSeqID,Airport Sequence ID of Diverted Airport 3. Unique Key for Time Specific Information for an Airport
+98,Div3WheelsOn,Div3WheelsOn,Wheels On Time (local time: hhmm) at Diverted Airport Code3
+99,Div3TotalGTime,Div3TotalGTime,Total Ground Time Away from Gate at Diverted Airport Code3
+100,Div3LongestGTime,Div3LongestGTime,Longest Ground Time Away from Gate at Diverted Airport Code3
+101,Div3WheelsOff,Div3WheelsOff,Wheels Off Time (local time: hhmm) at Diverted Airport Code3
+102,Div3TailNum,Div3TailNum,Aircraft Tail Number for Diverted Airport Code3
+103,Div4Airport,Div4Airport,Diverted Airport Code4
+104,Div4AirportID,Div4AirportID,Airport ID of Diverted Airport 4. Airport ID is a Unique Key for an Airport
+105,Div4AirportSeqID,Div4AirportSeqID,Airport Sequence ID of Diverted Airport 4. Unique Key for Time Specific Information for an Airport
+106,Div4WheelsOn,Div4WheelsOn,Wheels On Time (local time: hhmm) at Diverted Airport Code4
+107,Div4TotalGTime,Div4TotalGTime,Total Ground Time Away from Gate at Diverted Airport Code4
+108,Div4LongestGTime,Div4LongestGTime,Longest Ground Time Away from Gate at Diverted Airport Code4
+109,Div4WheelsOff,Div4WheelsOff,Wheels Off Time (local time: hhmm) at Diverted Airport Code4
+110,Div4TailNum,Div4TailNum,Aircraft Tail Number for Diverted Airport Code4
+111,Div5Airport,Div5Airport,Diverted Airport Code5
+112,Div5AirportID,Div5AirportID,Airport ID of Diverted Airport 5. Airport ID is a Unique Key for an Airport
+113,Div5AirportSeqID,Div5AirportSeqID,Airport Sequence ID of Diverted Airport 5. Unique Key for Time Specific Information for an Airport
+114,Div5WheelsOn,Div5WheelsOn,Wheels On Time (local time: hhmm) at Diverted Airport Code5
+115,Div5TotalGTime,Div5TotalGTime,Total Ground Time Away from Gate at Diverted Airport Code5
+116,Div5LongestGTime,Div5LongestGTime,Longest Ground Time Away from Gate at Diverted Airport Code5
+117,Div5WheelsOff,Div5WheelsOff,Wheels Off Time (local time: hhmm) at Diverted Airport Code5
+118,Div5TailNum,Div5TailNum,Aircraft Tail Number for Diverted Airport Code5
+119,Duplicate,Duplicate,Duplicate flag marked Y if the flight is swapped based on Form-3A data
