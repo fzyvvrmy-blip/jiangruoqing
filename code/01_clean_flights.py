@@ -1,6 +1,8 @@
 """Run after 00_download_bts.py. Requires duckdb (tested with 2.0.1)."""
 import csv
-import io
+import tempfile
+import shutil
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,17 +31,21 @@ def projection(fields):
     return ', '.join(expressions)
 
 
-def load_month(db, period, fields):
+def load_month(db, period, fields, from_zip=False):
     path = DATA / 'csv' / f'bts_marketing_{period}.csv'
-    if not path.exists():
-        path = DATA / 'raw' / f'bts_marketing_{period}.zip'
-        import zipfile
-        with zipfile.ZipFile(path) as archive:
-            member, = [m for m in archive.namelist() if m.endswith('.csv')]
-            with archive.open(member) as stream:
-                raw = db.read_csv(io.BytesIO(stream.read()), all_varchar=True, header=True)
-    else:
-        raw = db.read_csv(str(path), all_varchar=True, header=True)
+    if path.exists() and not from_zip:
+        return load_csv(db, path, fields)
+    with tempfile.TemporaryDirectory() as temp:
+        with zipfile.ZipFile(DATA / 'raw' / path.with_suffix('.zip').name) as archive:
+            member, = [m for m in archive.namelist() if m.lower().endswith('.csv')]
+            path = Path(temp) / path.name
+            with archive.open(member) as src, path.open('wb') as dst:
+                shutil.copyfileobj(src, dst)
+        load_csv(db, path, fields)
+
+
+def load_csv(db, path, fields):
+    raw = db.read_csv(str(path), all_varchar=True, header=True)
     if [s.strip() for s in raw.columns[:-1]] != fields:
         raise ValueError(f'Unexpected schema in {path}')
     raw = raw.set_alias('input_rows')
