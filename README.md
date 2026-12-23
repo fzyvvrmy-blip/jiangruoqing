@@ -19,7 +19,14 @@
 ```sh
 python -m pip install -r requirements.txt
 python code/02_compare_hhi.py
+python code/03_eda.py
 ```
+
+## 描述性统计
+
+[中文 EDA 报告](output/EDA.html) 可下载后用浏览器离线打开。脚本生成两张 [CSV 表](output/tables/)、五张 [英文 PNG 图](output/figures/) 和 [绘图明细](output/eda_data/)。CSV 中比例以 0–1 表示。文字解读针对当前数据版本。
+
+脚本只打开 2024 年 1–10 月的 Parquet，全年班次来自 quality.csv。图 1–2 使用有效到达航班。图 3 按当月有计划班次且上月信息可用的方向机场对月份等权统计。表 2、图 4–5 使用有效到达且有上月市场指标的航班，每班等权。HHI 分组为低于 0.3、从 0.3 起步长 0.1 的左闭右开区间、单独的 1。图 4 用各组 HHI 均值定位，图 5 按组别等距排列。
 
 如需重建，先运行 `python code/00_download_bts.py` 核验已有 ZIP 并下载缺失月份，再运行 `python code/01_clean_flights.py`。清洗脚本优先使用本地 `data/csv/bts_marketing_YYYY_MM.csv`，没有时逐月临时解压 ZIP。解压副本无需提交。
 

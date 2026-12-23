@@ -1,0 +1,13 @@
+﻿Metric,Value,Base
+Scheduled flights · full year,7546968,2024
+Scheduled flights,6300427,Jan–Oct
+Marketing brands,10,Scheduled
+Airports,356,Both endpoints
+Directional routes,6844,Scheduled
+Cancellation rate,0.01516167079,Scheduled
+Broad LCC share,0.2991941657,Scheduled
+Valid arrivals,6188731,Excl. cancellations and diversions
+Arrival delay rate ≥15 min,0.2115627582,Valid arrivals
+Severe delay rate ≥60 min,0.07588954828,Valid arrivals
+Missing previous market,13783,Valid arrivals
+Model sample,6174948,Valid arrivals with lagged HHI
