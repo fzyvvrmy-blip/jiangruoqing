@@ -10,6 +10,7 @@ DATA = ROOT / "data"
 OUT = DATA / "clean"
 
 import duckdb
+from carrier_types import register_carriers, TYPE_COLUMNS
 
 
 def projection(fields):
@@ -71,14 +72,15 @@ MARKETS = """
     FROM counts GROUP BY ALL
 """
 
-ENRICH = """
+ENRICH = f"""
     SELECT f.* EXCLUDE(extra),
            (ArrDelay >= 60)::INTEGER AS Delay60,
            (DayOfWeek >= 6)::INTEGER AS Weekend,
            (left(CRSDepTime, 2)::INTEGER % 24) AS ScheduledHour,
            (ArrDelay IS NOT NULL AND Cancelled=0 AND Diverted=0) AS HasArrival,
-           p.MarketFlightsLag1, p.NumAirlinesLag1, p.LargestShareLag1, p.HHILag1
-    FROM flights f LEFT JOIN prior_markets p USING (OriginAirportID, DestAirportID)
+           p.MarketFlightsLag1, p.NumAirlinesLag1, p.LargestShareLag1, p.HHILag1, {TYPE_COLUMNS}
+    FROM flights f LEFT JOIN carrier_types c USING (Marketing_Airline_Network)
+    LEFT JOIN prior_markets p USING (OriginAirportID, DestAirportID)
 """
 
 
@@ -139,6 +141,7 @@ def main():
         counts = {Path(r['file']).stem[-7:]: int(r['rows']) for r in csv.DictReader(file)}
     periods = ['2023_12'] + [f'2024_{month:02}' for month in range(1, 13)]
     with duckdb.connect(config={'threads': 3, 'memory_limit': '1500MB'}) as db:
+        register_carriers(db)
         audit = [process(db, period, fields, counts[period]) for period in periods]
     with (OUT / 'quality.csv').open('w', newline='', encoding='utf-8-sig') as file:
         writer = csv.writer(file)

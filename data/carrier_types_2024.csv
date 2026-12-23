@@ -1,0 +1,11 @@
+Marketing_Airline_Network,Airline,CarrierType,LCC
+AA,American Airlines,Network,0
+AS,Alaska Airlines,Network,0
+DL,Delta Air Lines,Network,0
+HA,Hawaiian Airlines,Network,0
+UA,United Airlines,Network,0
+B6,JetBlue Airways,LCC,1
+WN,Southwest Airlines,LCC,1
+F9,Frontier Airlines,ULCC,1
+G4,Allegiant Air,ULCC,1
+NK,Spirit Airlines,ULCC,1
