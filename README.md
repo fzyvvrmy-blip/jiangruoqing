@@ -8,7 +8,7 @@
 ## 目录
 
 - `code/` 存放下载、清洗和市场口径比较脚本。
-- `data/raw/` 存放美国 BTS 营销航司准点表现月度 ZIP。原始 CSV 在 ZIP 内，[下载清单](data/manifest.csv) 记录来源和 SHA-256。2023 年 12 月只用来构造滞后变量。
+- `data/raw/` 在本地存放美国 BTS 营销航司准点表现月度 ZIP，仓库不随附原始压缩包。原始 CSV 在 ZIP 内，[下载清单](data/manifest.csv) 记录来源和 SHA-256。2023 年 12 月只用来构造滞后变量。
 - `data/clean/` 存放 2024 年 12 个月的 Parquet，共 7,546,968 条计划航班记录。可先看 [500 行预览](data/clean/preview_2024_01.csv)、[中文字段表](data/bts_fields_zh.csv) 和 [清洗说明](data/clean/清洗说明.md)。
 - `output/tables/` 存放结果表，`output/figures/` 存放图形。
 
