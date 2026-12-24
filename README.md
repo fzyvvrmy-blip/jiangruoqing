@@ -5,6 +5,13 @@
 
 研究问题是航线市场集中度与到达延误风险有何关联，以及在已知航班计划和机场等信息后，市场结构能提供多少额外预测信息。结果按相关性解释。
 
+## 最新分析（2024 年 1–10 月）
+
+- [异质性与稳健性](output/logit_q/README.md) 包含 M4Q、M5Q、剔除西南航空和双向聚类等结果及复现顺序。可查看 [M5Q 曲线](output/logit_q/M5Q.svg) 和 [新旧设定对照](output/logit_q/comparison.csv)。
+- [机器学习与复现步骤](output/ml/README.md) 说明如何选参和按月验证。可直接查看 [五个月均值](output/ml/summary.csv)、[加入 HHI 前后的变化图](output/ml/delta.png)，或下载 [完整报告](output/ml/report.html) 后在浏览器中打开。
+
+以上结果采用航程二次项设定，旧版合稿尚未同步。11–12 月保留作最终测试。
+
 ## 目录
 
 - `code/` 存放下载、清洗和市场口径比较脚本。
