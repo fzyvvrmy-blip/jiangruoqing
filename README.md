@@ -37,3 +37,25 @@ python code/03_eda.py
 [口径比较表](output/tables/hhi_comparison.csv) 使用 2024 年 1–9 月班次构造 2–10 月的滞后指标，保留有方向 HHI 可用的航线月份。合并往返班次后按品牌重新计算份额。表中 gap 为两种 HHI 的绝对差，分别按航线月份和航班数计算差值小于 0.01 的占比。此表只检验指标变化，尚未比较模型结果。11–12 月留作测试。
 
 航司经营模式见 [品牌对照表](data/carrier_types_2024.csv) 和 [分类依据](data/clean/清洗说明.md)。如已有旧版清洗表，执行 `python code/carrier_types.py` 即可更新。
+
+## Logistic Regression
+
+- [中文短稿与四张回归结果表（PDF）](output/logit_report/Logit_results.pdf) · [可编辑 Word](output/logit_report/Logit_results.docx) · [主要系数及置信区间](output/logit_report/Logit_estimates.csv)
+- [五张汇报插图（PNG 和 SVG）](output/logit_report/figures) · [报告和插图压缩包](output/Logit_materials.zip)
+- [模型 1–3 与时间验证](output/logit_m23_notes.md) · [模型 4](output/logit_m4_notes.md) · [航司类型交互项](output/logit_m5_notes.md) · [稳健性检验](output/robustness_notes.md)
+
+在仓库根目录安装 requirements.txt 中的依赖后，按下列顺序运行。回归和五折时间验证使用 2024 年 1–10 月的清洗表，11–12 月留作测试。稳健性分析使用的 [2023 年 12 月班次汇总](data/bts_2023_12_brand_counts.csv) 已随仓库提供。
+
+```sh
+python code/03_logit_m1.py
+python code/04_logit_m23.py
+python code/05_logit_m4.py
+python code/06_logit_m5.py
+python code/07_plot_m5.py
+python code/08_logit_lcc.py
+python code/09_robustness.py
+python code/10_logit_report.py
+python code/11_logit_figures.py
+```
+
+回归结果在 [output/tables](output/tables) 中，文件名以 logit_ 开头。脚本 10 和 11 生成 Word、CSV、SVG 和 HTML。PDF 和 PNG 为另行导出的展示版本。
