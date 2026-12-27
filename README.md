@@ -1,22 +1,43 @@
-# jiangruoqing
-人工智能建模与推断大作业
+# 美国国内航班延误风险分析与预测
 
-## 航空市场竞争与航班准点率
+用起飞前可获得的信息估计航班到达延误至少 15 分钟的概率。数据来自美国 BTS，2024 年 1–10 月用于开发，11–12 月用于事后复评。
 
-研究问题是航线市场集中度与到达延误风险有何关联，以及在已知航班计划和机场等信息后，市场结构能提供多少额外预测信息。结果按相关性解释。
+## 当前结果
 
-## 开发期分析（2024 年 1–10 月）
+- [精简版 M1–M4 回归表](output/logit_reduced/README.md) · [逐月时间验证](output/logit_reduced/cv.csv)
+- [异质性、稳健性与预测复评](output/reduced_checks/README.md) · [两类航司曲线](output/reduced_checks/curves.svg) · [系数及置信区间](output/reduced_checks/estimates.csv)
+- [Logit 复评](output/reduced_checks/logit_test.csv) · [随机森林和梯度提升树](output/reduced_checks/trees_test.csv) · [HHI 增量](output/reduced_checks/hhi_test.csv) · [风险十分组](output/reduced_checks/risk.csv)
 
-- [异质性与稳健性](output/logit_q/README.md) 包含 M4Q、M5Q、剔除西南航空和双向聚类等结果及复现顺序。可查看 [M5Q 曲线](output/logit_q/M5Q.svg) 和 [新旧设定对照](output/logit_q/comparison.csv)。
-- [机器学习与复现步骤](output/ml/README.md) 说明如何选参和按月验证。可直接查看 [五个月均值](output/ml/summary.csv)、[加入 HHI 前后的变化图](output/ml/delta.png)，或下载 [完整报告](output/ml/report.html) 后在浏览器中打开。
+四个模型依次加入航班、机场、营销航司和航线市场信息。最终版保留机场分时流量、航司和航线上月延误率，移除两端机场历史延误率和航司市场份额。output/logit_layers 仅供复用 M1 和对照。旧版模型材料可从 [559cc46](https://github.com/fzyvvrmy-blip/jiangruoqing/tree/559cc46) 查阅。
 
-以上结果采用航程二次项设定，旧版合稿尚未同步。
+|模型|五折平均 AUC|11–12 月复评 AUC|复评 Log Loss|
+|---|---:|---:|---:|
+|M1|0.64301|0.59399|0.46599|
+|M2|0.65143|0.60786|0.46414|
+|M3|0.65560|0.61237|0.46143|
+|M4|0.65874|0.61702|0.45913|
 
-## 最终测试（2024 年 11–12 月）
+各月等权。11–12 月已用于早期模型评估，不能视为全新的独立测试。历史特征按月更新，假定上月运营记录已可用。仅有一个预测年度，训练期间未出现 11、12 月，Logit 对新月份使用训练期加权平均效应，树模型将月份虚拟变量置零。两种树沿用早期选定的参数和 12 万行抽样，未用新特征重跑五折树模型验证或特征重要性。
 
-固定使用 1–10 月训练的模型，逐月评估 1,232,081 班航班。两个测试月已使用。查看[复核报告与复现步骤](output/final_test/README.md)、[模型比较](output/final_test/summary.csv)、[逐月结果](output/final_test/monthly.csv)和[逐航班预测文件](output/final_test/)。
+## 复现当前分析
 
-[树模型特征重要性](output/importance/README.md) · [对比图](output/importance/importance.png) · [月份编码与跨月预测的局限](output/final_test/README.md#研究局限)
+已提交清洗表和逐航班预测文件。重新拟合还需从 [下载清单](data/manifest.csv) 首行获取 2023 年 12 月 BTS 压缩包，解压其中的 CSV 至 data/csv/bts_marketing_2023_12.csv。原始压缩包和展开文件均不入库。中间矩阵写入项目同级目录 tmp 下的 layers 和 recheck。
+
+~~~sh
+python -m pip install -r requirements.txt
+python code/26_layers_data.py
+python code/27_layers_logit.py
+python code/27_layers_logit.py cv
+python code/28_layers_table.py
+python code/29_logit_reduced.py
+python code/30_reduced_table.py
+python code/31_recheck_data.py
+python code/32_reduced_checks.py
+python code/33_reduced_route.py
+python code/34_reduced_test.py
+python code/34_reduced_test.py trees
+python code/35_reduced_summary.py
+~~~
 
 ## 目录
 
@@ -47,28 +68,6 @@ python code/03_eda.py
 
 主分析按出发机场、到达机场和月份划分市场，以各营销航司品牌上月计划班次份额的平方和衡量集中度。HHI 越大，集中度越高。到达延误分析使用 HasArrival 为真的航班，主结果为 ArrDel15。事前模型不使用实际出发时间、出发延误或延误原因。
 
-[口径比较表](output/tables/hhi_comparison.csv) 使用 2024 年 1–9 月班次构造 2–10 月的滞后指标，保留有方向 HHI 可用的航线月份。合并往返班次后按品牌重新计算份额。表中 gap 为两种 HHI 的绝对差，分别按航线月份和航班数计算差值小于 0.01 的占比。此表只检验指标变化，尚未比较模型结果。11–12 月留作测试。
+[口径比较表](output/tables/hhi_comparison.csv) 使用 2024 年 1–9 月班次构造 2–10 月的滞后指标，保留有方向 HHI 可用的航线月份。合并往返班次后按品牌重新计算份额。表中 gap 为两种 HHI 的绝对差，分别按航线月份和航班数计算差值小于 0.01 的占比。新版模型检验与 11–12 月复评见上方报告。
 
 航司经营模式见 [品牌对照表](data/carrier_types_2024.csv) 和 [分类依据](data/clean/清洗说明.md)。如已有旧版清洗表，执行 `python code/carrier_types.py` 即可更新。
-
-## Logistic Regression
-
-- [中文短稿与四张回归结果表（PDF）](output/logit_report/Logit_results.pdf) · [可编辑 Word](output/logit_report/Logit_results.docx) · [主要系数及置信区间](output/logit_report/Logit_estimates.csv)
-- [五张汇报插图（PNG 和 SVG）](output/logit_report/figures) · [报告和插图压缩包](output/Logit_materials.zip)
-- [模型 1–3 与时间验证](output/logit_m23_notes.md) · [模型 4](output/logit_m4_notes.md) · [航司类型交互项](output/logit_m5_notes.md) · [稳健性检验](output/robustness_notes.md)
-
-在仓库根目录安装 requirements.txt 中的依赖后，按下列顺序运行。回归和五折时间验证使用 2024 年 1–10 月的清洗表，11–12 月留作测试。稳健性分析使用的 [2023 年 12 月班次汇总](data/bts_2023_12_brand_counts.csv) 已随仓库提供。
-
-```sh
-python code/03_logit_m1.py
-python code/04_logit_m23.py
-python code/05_logit_m4.py
-python code/06_logit_m5.py
-python code/07_plot_m5.py
-python code/08_logit_lcc.py
-python code/09_robustness.py
-python code/10_logit_report.py
-python code/11_logit_figures.py
-```
-
-回归结果在 [output/tables](output/tables) 中，文件名以 logit_ 开头。脚本 10 和 11 生成 Word、CSV、SVG 和 HTML。PDF 和 PNG 为另行导出的展示版本。
