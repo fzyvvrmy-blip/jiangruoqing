@@ -16,6 +16,8 @@
 
 固定使用 1–10 月训练的模型，逐月评估 1,232,081 班航班。两个测试月已使用。查看[复核报告与复现步骤](output/final_test/README.md)、[模型比较](output/final_test/summary.csv)、[逐月结果](output/final_test/monthly.csv)和[逐航班预测文件](output/final_test/)。
 
+[树模型特征重要性](output/importance/README.md) · [对比图](output/importance/importance.png) · [月份编码与跨月预测的局限](output/final_test/README.md#研究局限)
+
 ## 目录
 
 - `code/` 存放下载、清洗和市场口径比较脚本。
