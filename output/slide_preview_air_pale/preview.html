@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;color:#152d4c;font:34px Calibri}section{width:1600px;height:900px;padding:84px 100px;display:none;position:relative;background:#f5f8fc}section:target{display:block}section:after{content:"";position:absolute;bottom:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#134a93,#4a99ef 45%,#c9e5ff)}h1,h2,h3,p{margin:0}b{color:#1769ca}#cover{text-align:center;padding-top:242px;background:#f5f8fc}#cover p{font:italic 36px Georgia;color:#456281}h1{font: bold 61px/1.22 Georgia;letter-spacing:-2px;margin:60px 0 64px}h1 span{font:normal 57px Georgia;letter-spacing:-1px}#cover div{color:#426385;font-size:34px}h2{font:600 58px 'Segoe UI';letter-spacing:-1.7px;border-left:11px solid #2271cb;padding-left:26px;line-height:1.05}main{display:grid;grid-template-columns:repeat(3,1fr);margin-top:145px}article{padding:0 54px;border-left:2px solid #d5e4f7}article:first-child{padding-left:0;border:none}article:last-child{padding-right:0}em{font:italic 53px Georgia;color:#2875d0}h3{font:bold 43px Calibri;margin:20px 0 33px}article p{line-height:1.34;color:#39526d;font-size:36px}#results main{grid-template-columns:2.2fr 1fr;gap:65px;margin-top:50px;align-items:center}#results>p{margin:48px 0 0;font-size:36px;color:#405875}table{width:100%;font-size:33px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:20px 16px;border-bottom:1px solid #cad9e9}th{background:#193f6b;color:white;font-weight:600}td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}tr:last-child{background:#edf5ff;font-weight:600}aside{font:34px/1.3 Calibri}aside b{display:block;font:bold 54px Calibri}aside p{margin:0 0 32px}aside p:last-child{margin:0}footer{position:absolute;bottom:92px;left:100px;font-size:36px}
+section{overflow:hidden}.jet{position:absolute;font:76px/1 "Segoe UI Symbol";color:#438fe2;right:98px;top:66px;transform:rotate(-24deg)}.trail{position:absolute;right:176px;top:100px;width:168px;height:35px;border-bottom:3px dashed #aacdf4;border-radius:0 0 65% 70%;transform:rotate(-6deg)}
+#cover .jet{font-size:210px;top:555px;right:113px;color:#9cc7f4;transform:rotate(-32deg)}#cover .trail{top:540px;right:305px;width:870px;height:264px;transform:rotate(4deg);border-bottom:5px dashed #c1dbfa;border-radius:0 0 55% 70%}
+article{position:relative}article+article:before{content:"››";position:absolute;left:-26px;top:-4px;background:#f5f8fc;font:600 54px/65px Calibri;letter-spacing:1px;color:#5d9fe7;padding:0 8px}
+footer:before{content:"››";font:bold 48px Calibri;color:#438fe2;margin-right:19px;vertical-align:-2px}
+#results .jet{font-size:66px;top:77px}#results .trail{display:none}
+body:not(:has(section:target)) section{display:block}
+</style>
+<section id="cover"><p>Can we predict a late arrival before departure?</p><h1>Understanding and Predicting <b>Flight Delays</b><br><span>in the U.S. Domestic Airline Market, 2024</span></h1><div>Artificial Intelligence Modeling and Inference</div><span class="trail"></span><span class="jet">✈︎</span></section>
+<section id="contents"><h2>Research overview</h2><main>
+<article><em>01</em><h3>Data and patterns</h3><p>Which flights are more likely to arrive at least 15 minutes late?</p></article>
+<article><em>02</em><h3>Model design</h3><p>What can flight schedules and past delays tell us before departure?</p></article>
+<article><em>03</em><h3>Results and limitations</h3><p>How well do the models predict delays in later months?</p></article>
+</main><span class="trail"></span><span class="jet">✈︎</span></section>
+<section id="results"><h2>Which features improve delay prediction the most?</h2><p>We added one feature group at a time and compared the models from June to October 2024.</p><main>
+<table><tr><th>Model</th><th>Features added</th><th>AUC</th><th>Log loss</th></tr>
+<tr><td>M1</td><td>Flight timing and distance</td><td>0.6430</td><td>0.4959</td></tr>
+<tr><td>M2</td><td>Airports and traffic</td><td>0.6514</td><td>0.4937</td></tr>
+<tr><td>M3</td><td>Airline and past delays</td><td>0.6556</td><td>0.4919</td></tr>
+<tr><td>M4</td><td>Route and market conditions</td><td>0.6587</td><td>0.4896</td></tr></table>
+<aside><b>+0.0084 AUC</b><p>Airport features gave the largest gain in risk ranking.</p><b>5 of 5 months</b><p>M2 outperformed M1 on AUC in every validation month.</p></aside></main><footer><b>M4</b> had the highest average AUC and the lowest average log loss.</footer><span class="trail"></span><span class="jet">✈︎</span></section>
